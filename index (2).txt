@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snowy Hearts — Capítulo 1</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#102a4c center/cover fixed;font-family:system-ui,sans-serif;color:#fff}
+main{max-width:none;margin:0;min-height:100dvh;display:flex;flex-direction:column;padding:0;position:relative}
+h1{text-align:center;margin:6px}#status{text-align:center}
+.cartao{order:2;margin-top:auto;background:linear-gradient(transparent,rgba(0,0,0,.72));padding:28px 18px 18px;line-height:1.5;text-align:center;font-size:1.15rem;text-shadow:0 2px 8px #000}
+button{display:inline-block;min-width:42%;border:0;border-radius:10px;padding:13px;margin:6px;background:#6d5df6;color:#fff;font-weight:800;cursor:pointer}
+.personagens{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex:1;margin-bottom:-8dvh}.personagens figure{margin:0;text-align:center}.personagens img{height:62dvh;max-width:88vw;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+#memoria{display:none;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.8);align-items:center;justify-content:center;flex-direction:column;padding:18px}#memoria img{max-height:74dvh;max-width:94vw;border-radius:50%;box-shadow:0 0 55px gold}
+.explorar{position:relative;height:72dvh;border-radius:14px;background:url('interior.webp') center/cover;margin:10px 0}
+.explorar button{position:absolute;width:70px;height:70px;border-radius:50%;background:transparent;border:0;margin:0;padding:0}
+</style></head><body>
+<div id="memoria"><img src="memoria.webp"><p>✨ Bolinha dourada — memória desbloqueada</p><button id="fechar">Continuar</button></div>
+<main><h1>❄️ Snowy Hearts</h1><div id="status">💙 Vínculo: 0 · 🟡 Memórias: 0 · 🎒 Inventário: —</div>
+<section class="cartao"><p id="texto"></p><div id="opcoes"></div></section>
+<div class="personagens"><figure id="figMary"><img id="maryImg" src="mary-curiosa.png"><figcaption>Mary</figcaption></figure><figure id="figVini"><img id="viniImg" src="vini-inverno.png"><figcaption>Vini</figcaption></figure></div></main>
+<script>
+let vinculo=0,memorias=0,inventario=[],depois=null;
+fechar.onclick=()=>{memoria.style.display='none';if(depois)mostrar(depois)};
+const cenas={
+inicio:{bg:'casinha.webp',quem:'ambos',mary:'mary-curiosa.png',texto:'Capítulo 1 — A casa que lembra. Mary: “Por que meu coração aperta aqui, Vini?” Vini: “Você conhece esse lugar?” Mary: “Não... mas meu corpo lembra.”',opcoes:[['Mary: “Não solta minha mão se eu travar, tá?”','estrada',1],['Mary: “Se eu quiser ir embora, você me leva sem discutir?”','estrada',1]]},
+estrada:{bg:'casinha.webp',quem:'ambos',mary:'mary-curiosa.png',texto:'Vini: “Não solto. Nem se a neve tentar.” Um sino toca longe. Vini: “Engraçado. Eu também odeio esse sino.” Mary: “Então somos dois turistas da própria vida.”',opcoes:[['Ir até a casinha de Agnes','agnes',1]]},
+agnes:{bg:'casinha.webp',quem:'mary',mary:'agnes-sem-fundo.png',texto:'Agnes: “Vocês demoraram. Você tem os olhos dela.” Mary: “Dela quem?” Agnes: “Da sua mãe. Eu não vou jogar a verdade em você como pedra no lago. A casa vai contar.”',opcoes:[['Entrar na casinha','sala',1]]},
+sala:{bg:'interior.webp',quem:'ambos',mary:'mary-curiosa.png',texto:'Agnes: “Sua mãe deixou três coisas comigo: uma carta, uma chave e uma fotografia. Se eu disser onde estão, você só pega objetos. Se procurar, começa a lembrar.”',opcoes:[['Procurar na sala','explorar',1]]},
+explorar:{bg:'interior.webp',quem:'nenhum',mini:true,texto:'Explore a sala em tela cheia. Toque no piano, na caixa de costura e atrás do relógio. Sem dicas piscando.',opcoes:[['Continuar depois de encontrar os 3 objetos','foto',1]]},
+foto:{bg:'interior.webp',quem:'ambos',mary:'mary-chorando.png',texto:'Mary: “Quem são essas crianças?” Vini: “Eu... acho que um deles sou eu. E meu peito tá doendo.” Uma bolinha dourada nasce sobre a fotografia.',opcoes:[['Tocar na bolinha dourada','memoria1',1],['Pedir um minuto antes','minuto',1]]},
+minuto:{bg:'interior.webp',quem:'mary',mary:'agnes-sem-fundo.png',texto:'Agnes: “Um minuto também é coragem, menina. Tem gente que passa a vida sem pedir nem isso.”',opcoes:[['Agora tocar na bolinha','memoria1',1]]},
+memoria1:{bg:'interior.webp',quem:'ambos',mary:'mary-chorando.png',memoria:true,texto:'Mary criança: “Quando a gente crescer, você vai lembrar de mim?” Vini criança: “Vou. E se você esquecer, eu lembro pelos dois.” Mãe da Mary: “Mary! Cachecol, meu amor.”',opcoes:[['Voltar à sala','volta',1]]},
+volta:{bg:'interior.webp',quem:'ambos',mary:'mary-chorando.png',texto:'Mary: “Eu lembrei da voz dela. Só da voz.” Vini: “Eu prometi lembrar pelos dois.” Agnes: “Primeiro vão até a casa. Depois a carta.”',opcoes:[['Sair para a rua','josh',1]]},
+josh:{bg:'casinha.webp',quem:'vini',texto:'Josh: “Agnes me ligou. Disse que o passado tinha voltado de cachecol.” Mary: “O senhor amava minha mãe?” Josh: “Amava. Desde a faculdade. Ela me escolheu como amigo, e eu aceitei.”',opcoes:[['Ir até a casa da infância','casa',1]]},
+casa:{bg:'casinha.webp',quem:'ambos',mary:'mary-curiosa.png',texto:'Mary: “Eu não consigo girar a chave.” Vini: “Quer que eu gire?” Mary: “Não. Se a casa é minha, a mão tem que ser minha. Só fica aqui.” Uma sombra alta passa atrás da cortina.',opcoes:[['Entrar na casa','piano',1]]},
+piano:{bg:'interior.webp',quem:'ambos',mary:'mary-curiosa.png',texto:'Mary toca o piano desafinado. Outra bolinha dourada nasce. Vini encosta na tampa e a memória dele se abre.',opcoes:[['Ver a lembrança do Vini','memoria2',1]]},
+memoria2:{bg:'interior.webp',quem:'vini',memoria:true,texto:'Mãe do Vini criança: “A vida não é justa, meu amor. Mas ela pode ser boa mesmo assim. Guarda isso.” Depois, a cozinha vazia. Silêncio.',opcoes:[['Voltar à casa','carta',1]]},
+carta:{bg:'interior.webp',quem:'ambos',mary:'mary-chorando.png',texto:'Vini: “Eu não lembrava deles vivos.” Mary: “Agora você lembrou.” Ela abre a carta. Mãe: “Procure o lago quando estiver pronta. Mas não vá sozinha. E diga ao menino de cachecol que eu nunca esqueci o que ele fez por nós.”',opcoes:[['Mary: “Vini... o que você fez por nós?”','fim',1]]},
+fim:{bg:'casinha.webp',quem:'ambos',mary:'mary-chorando.png',texto:'Vini: “Eu não sei. Mas quando ela falou do lago, eu lembrei do gelo quebrando.” Ao fundo, gelo racha. Fim do Capítulo 1 ❄️',opcoes:[['Jogar de novo','inicio',0]]}
+};
+function status(){document.querySelector('#status').textContent='💙 Vínculo: '+vinculo+' · 🟡 Memórias: '+memorias+' · 🎒 Inventário: '+(inventario.join(', ')||'—')}
+function mostrar(id){const c=cenas[id];document.body.style.backgroundImage="url('"+c.bg+"')";
+document.querySelector('.personagens').style.display=c.quem==='nenhum'?'none':'flex';
+figMary.style.display=c.quem==='vini'?'none':'';figVini.style.display=c.quem==='mary'?'none':'';
+if(c.mary)maryImg.src=c.mary; viniImg.src='vini-inverno.png';
+let falas=c.texto.split(/(?=(?:Mary|Vini|Agnes|Josh|Mãe[^:]*):)/).map(x=>x.trim()).filter(Boolean);let idx=0;
+function mostrarFala(){const f=falas[idx]||c.texto;texto.textContent=f;
+const quemFala=f.startsWith('Vini:')?'vini':(f.startsWith('Mary')||f.startsWith('Agnes:')||f.startsWith('Josh:')||f.startsWith('Mãe'))?'mary':'nenhum';
+document.querySelector('.personagens').style.display=quemFala==='nenhum'?'none':'flex';
+figMary.style.display=quemFala==='vini'?'none':'';figVini.style.display=quemFala==='mary'?'none':''}
+mostrarFala();opcoes.innerHTML='';
+const prox=document.createElement('button');prox.textContent='Continuar ▸';prox.onclick=()=>{idx++;if(idx<falas.length)mostrarFala();else prox.remove()};if(falas.length>1)opcoes.append(prox);
+if(c.mini){const cena=document.createElement('div');cena.className='explorar';let achados=0;
+[['Carta no piano','12%','38%'],['Chave na caixa de costura','68%','62%'],['Fotografia atrás do relógio','44%','18%']].forEach(([nome,left,top])=>{const b=document.createElement('button');b.style.left=left;b.style.top=top;b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.background='rgba(255,209,102,.55)';achados++;inventario.push(nome.split(' ')[0]);status();texto.textContent=nome+' encontrada. Achados: '+achados+' de 3'};cena.append(b)});
+const zoom=document.createElement('button');zoom.textContent='🔍 Aproximar / afastar';let perto=false;zoom.onclick=()=>{perto=!perto;cena.style.backgroundSize=perto?'220%':'cover'};opcoes.append(zoom,cena)}
+c.opcoes.forEach(([rotulo,proxima,pontos])=>{const b=document.createElement('button');b.textContent=rotulo;b.onclick=()=>{
+if(id==='fim'){vinculo=0;memorias=0;inventario=[]}
+vinculo+=pontos;status();
+if(cenas[proxima].memoria){memorias++;status();depois=proxima;memoria.style.display='flex'}else mostrar(proxima)};opcoes.append(b)})}
+mostrar('inicio');
+</script></body></html>
