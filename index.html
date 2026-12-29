@@ -53,4 +53,7 @@ if(id==='fim'){vinculo=0;memorias=0;inventario=[]}
 vinculo+=pontos;status();
 if(cenas[proxima].memoria){memorias++;status();depois=proxima;memoria.style.display='flex'}else mostrar(proxima)};opcoes.append(b)})}
 mostrar('inicio');
-</script></body></html>
+</script><script>
+setInterval(()=>{document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Continuar'))b.remove()})},300);
+</script>
+</body></html>
